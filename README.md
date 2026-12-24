@@ -1,4 +1,4 @@
---Mimi Typh Desktop
+Mimi Typh Desktop
 
 Персонализация Windows в стиле Mimi Typh.
 
