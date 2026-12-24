@@ -4,6 +4,7 @@ mod theming;
 mod win;
 
 use std::sync::atomic::{AtomicIsize, Ordering};
+use std::process::Command;
 use theming::{Settings, THEMES};
 use win::*;
 
@@ -63,6 +64,23 @@ fn on_command(hwnd: H, id: usize) {
             status(text);
         }),
         200 => theming::apply_settings(read_controls()).map(|_| status("Настройки применены.")),
+        203 | 204 => {
+            let mode = if id == 203 { "apply" } else { "restore" };
+            let script = theming::data_dir().join("assets").join("mimi_apps.ps1");
+            match Command::new("powershell.exe")
+                .args(["-NoProfile", "-ExecutionPolicy", "Bypass", "-File"])
+                .arg(script)
+                .arg(mode)
+                .status()
+            {
+                Ok(result) if result.success() => {
+                    status(if id == 203 { "Mimi-иконки ярлыков обновлены. Обновите рабочий стол." } else { "Исходные иконки ярлыков восстановлены." });
+                    Ok(())
+                }
+                Ok(result) => Err(format!("Не удалось выполнить обработку ярлыков (код {}).", result.code().unwrap_or(-1))),
+                Err(error) => Err(format!("Не удалось запустить PowerShell: {error}")),
+            }
+        },
         201 | 202 => {
             let question = if id == 201 { "Вернуть настройки до последней темы?" } else { "Вернуть оформление, которое было до Mimi Typh?" };
             if message(hwnd, question, 4) != 6 {
@@ -142,6 +160,8 @@ fn main() {
         child("BUTTON", "Применить настройки", 0x0001_0000, 20, 340, 220, 34, 200);
         child("BUTTON", "Назад", 0x0001_0000, 250, 340, 140, 34, 201);
         child("BUTTON", "Восстановить всё", 0x0001_0000, 400, 340, 180, 34, 202);
+        child("BUTTON", "Mimi-иконки ярлыков", 0x0001_0000, 600, 340, 145, 34, 203);
+        child("BUTTON", "Вернуть иконки", 0x0001_0000, 750, 340, 120, 34, 204);
         PROGRESS.store(child("msctls_progress32", "", 0, 20, 392, 845, 14, 0), Ordering::Relaxed);
         STATUS.store(child("STATIC", "Основная тема: 02 Mimi Forest.", 0, 20, 418, 845, 40, 0), Ordering::Relaxed);
         load_controls();

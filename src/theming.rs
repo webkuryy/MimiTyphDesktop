@@ -14,7 +14,7 @@ pub const THEMES: [Theme; 4] = [
     Theme { name: "01 Mimi Eyes", file: "01_Eyes.jpg", accent: 0x5B8FBF, inactive: 0xE9C3A6, dark: false },
     Theme { name: "02 Mimi Forest", file: "02_Forest.jpg", accent: 0x5A4038, inactive: 0x2B2A27, dark: true },
     Theme { name: "03 Mimi Sunset", file: "03_Sunset.jpg", accent: 0xB8662F, inactive: 0x4A3426, dark: true },
-    Theme { name: "04 Mimi Portrait", file: "04_Portrait.jpg", accent: 0x7A4E48, inactive: 0xEBD9CC, dark: false },
+    Theme { name: "04 Mimi Portrait", file: "04_Portrait.jpg", accent: 0x7A4E48, inactive: 0xEBD9CC, dark: true },
 ];
 
 macro_rules! assets {
@@ -24,7 +24,8 @@ const ASSETS: &[(&str, &[u8])] = assets!(
     "01_Eyes.jpg", "02_Forest.jpg", "03_Sunset.jpg", "04_Portrait.jpg",
     "thumb1.bmp", "thumb2.bmp", "thumb3.bmp", "thumb4.bmp",
     "desktop.ico", "documents.ico", "downloads.ico", "music.ico", "network.ico",
-    "pictures.ico", "quick_access.ico", "recycle_bin.ico", "this_pc.ico", "videos.ico"
+    "pictures.ico", "quick_access.ico", "recycle_bin.ico", "this_pc.ico", "videos.ico",
+    "app_browser.ico", "app_messenger.ico", "app_games.ico", "app_media.ico", "mimi_apps.ps1"
 );
 
 const CV: &str = r"Software\Microsoft\Windows\CurrentVersion";
